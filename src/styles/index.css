@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-mint-canvas text-main-text font-inter antialiased;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .font-telugu {
+    font-family: 'Noto Sans Telugu', 'Inter', sans-serif;
+    line-height: 1.7;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/90 backdrop-blur-md border border-emerald/20 rounded-2xl shadow-sm;
+  }
+
+  .mint-card {
+    @apply bg-soft-mint/90 backdrop-blur-sm border border-emerald/30 rounded-2xl shadow-sm;
+  }
+
+  .gradient-green {
+    @apply bg-gradient-to-r from-deep-green to-emerald;
+  }
+
+  .gradient-green-dark {
+    @apply bg-gradient-to-br from-forest-green via-deep-green to-emerald;
+  }
+
+  .btn-primary {
+    @apply gradient-green text-white font-semibold rounded-xl px-6 py-3 shadow-md hover:shadow-lg transform active:scale-[0.98] transition-all duration-200 min-h-[48px];
+  }
+
+  .btn-secondary {
+    @apply bg-soft-mint text-deep-green font-semibold rounded-xl px-6 py-3 hover:bg-emerald/20 transition-all duration-200 min-h-[48px];
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border-2 border-soft-mint bg-white text-main-text focus:border-deep-green focus:ring-2 focus:ring-deep-green/20 outline-none transition-all duration-200 min-h-[48px];
+  }
+
+  .card-hover {
+    @apply transform hover:-translate-y-0.5 hover:shadow-md transition-all duration-200;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.35;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-ring-2 {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.25;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.mic-pulse-ring {
+  animation: pulse-ring 1.6s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+.mic-pulse-ring-2 {
+  animation: pulse-ring-2 1.6s cubic-bezier(0.215, 0.61, 0.355, 1) infinite 0.35s;
+}
+
+@keyframes emergency-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.emergency-pulse {
+  animation: emergency-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.28s ease-out forwards;
+}
+
+.safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
